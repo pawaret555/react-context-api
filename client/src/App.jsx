@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
+import { userContext } from "./context/userContext.jsx";
 
 import HomePage from "./pages/HomePage.jsx";
 import ViewProductPage from "./pages/ViewProductPage.jsx";
@@ -12,6 +13,7 @@ function App() {
   };
 
   return (
+    <userContext.Provider value={userData}>
     <div className="App">
       <Router>
         <Routes>
@@ -20,6 +22,7 @@ function App() {
         </Routes>
       </Router>
     </div>
+    </userContext.Provider>
   );
 }
 
